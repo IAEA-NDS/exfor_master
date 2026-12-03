@@ -1,24 +1,181 @@
-ENTRY            31779   20171219   20180209   20180209       3181
-SUBENT        31779001   20171219   20180209   20180209       3181
-BIB                 14        137
+ENTRY            31779   20260611   20261202   20261202       3225
+SUBENT        31779001   20260611   20261202   20261202       3225
+BIB                 13         32
 TITLE      Measurement of 208Pb(n,g)209Pb Maxwellian averaged
-           neutron capture cross section.
+            neutron capture cross section.
 AUTHOR     (L.Weissman, M.Tessler, A.Arenshtam, I.Eliyahu,
-           S.Halfon, C.Guerrero, B.Kaizer, D.Kijel, A.Kreisel,
-           T.Palchan, M.Paul, A.Perry, G.Schimel, I.Silverman,
-           A.Shor, N.Tamim, S.Vaintraub)
+            S.Halfon, C.Guerrero, B.Kaizer, D.Kijel, A.Kreisel,
+            T.Palchan, M.Paul, A.Perry, G.Schimel, I.Silverman,
+            A.Shor, N.Tamim, S.Vaintraub)
 INSTITUTE  (3ISLSOR,3ISLHEB,2SPNSEU)
 REFERENCE  (J,PR/C,96,015802,2017)
-           #doi:10.1103/PhysRevC.96015802
+           #doi:10.1103/PhysRevC.96.015802
 FACILITY   (LINAC,3ISLSOR) SARAF accelerator was used for
-           production of neutron beam.
+            production of neutron beam.
 INC-SOURCE (P-LI7) Liquid lithium target (18-mm-wide and
-           1.5-mm-thick) was bombarded by protons (Ep=1938+/-3 keV
-           with energy spread of 15 keV at one sigma).
-INC-SPECT  Monte-Carlo simulations of neutron spectra (received
-            from Leo Weissman on 24 December 2017) were obtained
-            by SimLiT-GEANT4 codes:
-           ---------------------------------------------------
+            1.5-mm-thick) was bombarded by protons
+            (Ep=1938+/-3 keV with energy spread of 15 keV at one
+            sigma).
+METHOD     (ACTIV)
+DETECTOR   (HPGE) Germanium detector was used for gamma
+            registration.
+           (IMPSI) Beta-counter iSolo500 with a 500-mm2 area and
+            a 500 mu-m thick detector.
+MONITOR    (79-AU-197(N,G)79-AU-198,,SIG,,SPA)
+DECAY-MON  (79-AU-198-G,64.68HR,DG,411.8,0.956)
+MONIT-REF  (,,3,ENDF/B-VII.1,,2011)
+ERR-ANALYS (ERR-T)     Total error.
+           (MONIT-ERR) Uncertainty of Au cross section from
+                       evaluation.
+           (ERR-1)     Au-198 411.8-keV gamma Ge efficiency.
+           (ERR-2)     Au-198 411.8-keV gamma peak statistical
+                       error.
+HISTORY    (20171219C) SS + On
+           (20260611U) VT. DOI code corrected. Entry revised and
+            subentry 006 created.
+ENDBIB              32
+COMMON               4          3
+MONIT      MONIT-ERR  ERR-1      ERR-2
+MB         MB         PER-CENT   PER-CENT
+       537.        11.        2.0       0.65
+ENDCOMMON            3
+ENDSUBENT           39
+SUBENT        31779002   20260611   20261202   20261202       3225
+BIB                  8         24
+REACTION   (82-PB-208(N,G)82-PB-209,,SIG,,SPA)
+DECAY-DATA (82-PB-209,3.253HR,B-,644.,1.00)
+SAMPLE     (82-PB-208,ENR=0.9999) Self-supporting 25x25 mm2 foil
+            (thickness of 3.79 +/- 0.02 mg/cm2 or
+            3.34 +/- 0.02 mu-m) was sandwiched between two
+            25x25 mm2 gold foils with the thickness of
+            23.6 +/- 0.01 mg/cm2 and 23.4 +/- 0.01 mg/cm2 for
+            downstream and upstream foil. Gold foils were used for
+            gamma registration.
+ERR-ANALYS (ERR-3)  Cu-64 1345.8-keV gamma peak statistical error.
+           (ERR-4)  Cu-64 1345.8-keV gamma Ge efficiency.
+           (ERR-5)  Uncertainty from GEANT4 simulations.
+           (ERR-6)  Error on nonpointlike source correction.
+           (ERR-7)  Error on Cu-64 beta and positron branching.
+           (ERR-8)  Error on Cu-64 1345.8-keV gamma branching.
+           (ERR-9)  Cu-64 beta and positron statistical errors.
+           (ERR-10) Lead foil mass uncertainty.
+           (ERR-11) Pb-209 beta statistical error.
+METHOD     (BSPEC)
+ANALYSIS   Beta detection efficiency was determined by measuring
+            both gamma (1345.8 keV) and beta of Cu-64 decay for
+            which gamma detection efficiency is well determined.
+STATUS     (TABLE,,L.Weissman+,J,PR/C,96,015802,2017) Table 3
+HISTORY    (20260611U) VT. STATUS updated
+ENDBIB              24
+COMMON               9          6
+ERR-3      ERR-4      ERR-5      ERR-6      ERR-7      ERR-8
+ERR-9      ERR-10     ERR-11
+PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
+PER-CENT   PER-CENT   PER-CENT
+        3.9        2.7         2.         1.        1.4        0.7
+        0.3       0.45        0.2
+ENDCOMMON            6
+DATA                 3          1
+EN-DUMMY   DATA       ERR-T
+KEV        MB         MB
+        35.       0.30       0.02
+ENDDATA              3
+ENDSUBENT           39
+SUBENT        31779003   20260611   20261202   20261202       3225
+BIB                  5         18
+REACTION   (82-PB-208(N,G)82-PB-209,,SIG,,MXW)
+ANALYSIS   The Maxwellian averaged cross section (MXW) is the
+            experimental spectrum averaged cross section (SPA)
+            multiplied by the MXW/SPA ratio calculated by
+            JENDL-4.0.
+ERR-ANALYS (ERR-3)  Cu-64 1345.8-keV gamma peak statistical error.
+           (ERR-4)  Cu-64 1345.8-keV gamma Ge efficiency.
+           (ERR-5)  Uncertainty from GEANT4 simulations.
+           (ERR-6)  Error on nonpointlike source correction.
+           (ERR-7)  Error on Cu-64 beta and positron branching.
+           (ERR-8)  Error on Cu-64 1345.8-keV gamma branching.
+           (ERR-9)  Cu-64 beta and positron statistical errors.
+           (ERR-10) Lead foil mass uncertainty.
+           (ERR-11) Pb-209 beta statistical error.
+STATUS     (TABLE,,L.Weissman+,J,PR/C,96,015802,2017)
+            Text, p.015802-7
+           (DEP,31779002) Spectrum averaged cross sections.
+HISTORY    (20260611U) VT. STATUS updated
+ENDBIB              18
+COMMON               9          6
+ERR-3      ERR-4      ERR-5      ERR-6      ERR-7      ERR-8
+ERR-9      ERR-10     ERR-11
+PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
+PER-CENT   PER-CENT   PER-CENT
+        3.9        2.7         2.         1.        1.4        0.7
+        0.3       0.45        0.2
+ENDCOMMON            6
+DATA                 3          1
+KT         DATA       ERR-T
+KEV        MB         MB
+        30.       0.33       0.02
+ENDDATA              3
+ENDSUBENT           33
+SUBENT        31779004   20260611   20261202   20261202       3225
+BIB                  7         13
+REACTION   (29-CU-63(N,G)29-CU-64,,SIG,,SPA)
+DECAY-DATA (29-CU-64,12.70HR,DG,1345.8,0.00475)
+SAMPLE     The 25x25 mm2 copper foil (situated between lead and
+            the downstream gold foil) supported by 12.5 mu-m
+            Mylar sheet was used.
+METHOD     (GSPEC)
+ERR-ANALYS (ERR-3) Cu-64 1345.8-keV gamma peak statistical error.
+           (ERR-4) Cu-64 1345.8-keV gamma Ge efficiency.
+           (ERR-5) Uncertainty from GEANT4 simulations.
+           (ERR-6) Error on nonpointlike source correction.
+           (ERR-7) Error on Cu-64 1345.8-keV gamma branching.
+STATUS     (TABLE,,L.Weissman+,J,PR/C,96,015802,2017) Table 3
+HISTORY    (20260611U) VT. STATUS updated
+ENDBIB              13
+COMMON               5          3
+ERR-3      ERR-4      ERR-5      ERR-6      ERR-7
+PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
+        3.9        2.7         2.         1.        0.7
+ENDCOMMON            3
+DATA                 3          1
+EN-DUMMY   DATA       ERR-T
+KEV        MB         MB
+        35.       67.1        3.4
+ENDDATA              3
+ENDSUBENT           25
+SUBENT        31779005   20260611   20261202   20261202       3225
+BIB                  5         14
+REACTION   (29-CU-63(N,G)29-CU-64,,SIG,,MXW)
+ANALYSIS   The Maxwellian averaged cross section (MXW) is the
+            experimental spectrum averaged cross section (SPA)
+            multiplied by the MXW/SPA ratio calculated by
+            JENDL-4.0 and ENDF/B-VII.1.
+ERR-ANALYS (ERR-3) Cu-64 1345.8-keV gamma peak statistical error.
+           (ERR-4) Cu-64 1345.8-keV gamma Ge efficiency.
+           (ERR-5) Uncertainty from GEANT4 simulations.
+           (ERR-6) Error on nonpointlike source correction.
+           (ERR-7) Error on Cu-64 1345.8-keV gamma branching.
+STATUS     (TABLE,,L.Weissman+,J,PR/C,96,015802,2017)
+            Text, p.015802-7
+           (DEP,31779004) Spectrum averaged cross sections.
+HISTORY    (20260611U) VT. STATUS updated
+ENDBIB              14
+COMMON               5          3
+ERR-3      ERR-4      ERR-5      ERR-6      ERR-7
+PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
+        3.9        2.7         2.         1.        0.7
+ENDCOMMON            3
+DATA                 3          1
+KT         DATA       ERR-T
+KEV        MB         MB
+        30.       69.7        3.4
+ENDDATA              3
+ENDSUBENT           26
+SUBENT        31779006   20260611   20261202   20261202       3225
+BIB                  3        110
+SUPPL-INF  (INCSP) Monte-Carlo simulations of neutron spectra were
+            obtained by SimLiT-GEANT4 codes:
+           +---------------------------------------------------+
             En    dn/dE      En     dn/dE      En     dn/dE
             keV  n/mC/keV    keV   n/mC/keV    keV   n/mC/keV
            ---------------------------------------------------
@@ -122,152 +279,12 @@ INC-SPECT  Monte-Carlo simulations of neutron spectra (received
             97  2.2407E+08   197  1.4867E+05
             98  2.1631E+08   198  1.2743E+05
             99  2.1336E+08   199  9.6538E+04
-           ---------------------------------------------------
-METHOD     (ACTIV)
-DETECTOR   (HPGE) Germanium detector was used for gamma
-           registration.
-           (IMPSI) Beta-counter iSolo500 with a 500-mm2 area and
-           a 500 mu-m thick detector.
-MONITOR    (79-AU-197(N,G)79-AU-198,,SIG,,SPA)
-DECAY-MON  (79-AU-198-G,64.68HR,DG,411.8,0.956)
-MONIT-REF  (,,3,ENDF/B-VII.1,,2011)
-ERR-ANALYS (ERR-T)     Total error.
-           (MONIT-ERR) Uncertainty of Au cross section from
-                       evaluation.
-           (ERR-1)     Au-198 411.8-keV gamma Ge efficiency.
-           (ERR-2)     Au-198 411.8-keV gamma peak statistical
-                       error.
-HISTORY    (20171219C) SS + On
-ENDBIB             137
-COMMON               4          3
-MONIT      MONIT-ERR  ERR-1      ERR-2
-MB         MB         PER-CENT   PER-CENT
-       537.        11.        2.0       0.65
-ENDCOMMON            3
-ENDSUBENT          144
-SUBENT        31779002   20171219   20180209   20180209       3181
-BIB                  7         23
-REACTION   (82-PB-208(N,G)82-PB-209,,SIG,,SPA)
-DECAY-DATA (82-PB-209,3.253HR,B-,644.,1.00)
-SAMPLE     (82-PB-208,ENR=0.9999) Self-supporting 25x25 mm2 foil
-            (thickness of 3.79 +/- 0.02 mg/cm2 or
-           3.34 +/- 0.02 mu-m) was sandwiched between two
-           25x25 mm2 gold foils with the thickness of
-           23.6 +/- 0.01 mg/cm2 and 23.4 +/- 0.01 mg/cm2 for
-           downstream and upstream foil. Gold foils were used for
-           gamma registration.
-ERR-ANALYS (ERR-3)  Cu-64 1345.8-keV gamma peak statistical error.
-           (ERR-4)  Cu-64 1345.8-keV gamma Ge efficiency.
-           (ERR-5)  Uncertainty from GEANT4 simulations.
-           (ERR-6)  Error on nonpointlike source correction.
-           (ERR-7)  Error on Cu-64 beta and positron branching.
-           (ERR-8)  Error on Cu-64 1345.8-keV gamma branching.
-           (ERR-9)  Cu-64 beta and positron statistical errors.
-           (ERR-10) Lead foil mass uncertainty.
-           (ERR-11) Pb-209 beta statistical error.
-METHOD     (BSPEC)
-ANALYSIS   Beta detection efficiency was determined by measuring
-           both gamma (1345.8 keV) and beta of Cu-64 decay for
-           which gamma detection efficiency is well determined.
-STATUS     (TABLE) Table 3 from J,PR/C,96,015802,2017.
-ENDBIB              23
-COMMON               9          6
-ERR-3      ERR-4      ERR-5      ERR-6      ERR-7      ERR-8
-ERR-9      ERR-10     ERR-11
-PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
-PER-CENT   PER-CENT   PER-CENT
-        3.9        2.7         2.         1.        1.4        0.7
-        0.3       0.45        0.2
-ENDCOMMON            6
-DATA                 3          1
-EN-DUMMY   DATA       ERR-T
-KEV        MB         MB
-        35.       0.30       0.02
-ENDDATA              3
-ENDSUBENT           38
-SUBENT        31779003   20171219   20180209   20180209       3181
-BIB                  4         16
-REACTION   (82-PB-208(N,G)82-PB-209,,SIG,,MXW)
-ANALYSIS   The Maxwellian averaged cross section (MXW) is the
-           experimental spectrum averaged cross section (SPA)
-           multiplied by the MXW/SPA ratio calculated by
-           JENDL-4.0.
-ERR-ANALYS (ERR-3)  Cu-64 1345.8-keV gamma peak statistical error.
-           (ERR-4)  Cu-64 1345.8-keV gamma Ge efficiency.
-           (ERR-5)  Uncertainty from GEANT4 simulations.
-           (ERR-6)  Error on nonpointlike source correction.
-           (ERR-7)  Error on Cu-64 beta and positron branching.
-           (ERR-8)  Error on Cu-64 1345.8-keV gamma branching.
-           (ERR-9)  Cu-64 beta and positron statistical errors.
-           (ERR-10) Lead foil mass uncertainty.
-           (ERR-11) Pb-209 beta statistical error.
-STATUS     (TABLE) Text, p.015802-7 of J,PR/C,96,015802,2017.
-           (DEP,31779002) Spectrum averaged cross sections.
-ENDBIB              16
-COMMON               9          6
-ERR-3      ERR-4      ERR-5      ERR-6      ERR-7      ERR-8
-ERR-9      ERR-10     ERR-11
-PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
-PER-CENT   PER-CENT   PER-CENT
-        3.9        2.7         2.         1.        1.4        0.7
-        0.3       0.45        0.2
-ENDCOMMON            6
-DATA                 3          1
-KT         DATA       ERR-T
-KEV        MB         MB
-        30.       0.33       0.02
-ENDDATA              3
-ENDSUBENT           31
-SUBENT        31779004   20171219   20180209   20180209       3181
-BIB                  6         12
-REACTION   (29-CU-63(N,G)29-CU-64,,SIG,,SPA)
-DECAY-DATA (29-CU-64,12.70HR,DG,1345.8,0.00475)
-SAMPLE     The 25x25 mm2 copper foil (situated between lead and
-           the downstream gold foil) supported by 12.5 mu-m
-           Mylar sheet was used.
-METHOD     (GSPEC)
-ERR-ANALYS (ERR-3) Cu-64 1345.8-keV gamma peak statistical error.
-           (ERR-4) Cu-64 1345.8-keV gamma Ge efficiency.
-           (ERR-5) Uncertainty from GEANT4 simulations.
-           (ERR-6) Error on nonpointlike source correction.
-           (ERR-7) Error on Cu-64 1345.8-keV gamma branching.
-STATUS     (TABLE) Table 3 from J,PR/C,96,015802,2017.
-ENDBIB              12
-COMMON               5          3
-ERR-3      ERR-4      ERR-5      ERR-6      ERR-7
-PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
-        3.9        2.7         2.         1.        0.7
-ENDCOMMON            3
-DATA                 3          1
-EN-DUMMY   DATA       ERR-T
-KEV        MB         MB
-        35.       67.1        3.4
-ENDDATA              3
-ENDSUBENT           24
-SUBENT        31779005   20171219   20180209   20180209       3181
-BIB                  4         12
-REACTION   (29-CU-63(N,G)29-CU-64,,SIG,,MXW)
-ANALYSIS   The Maxwellian averaged cross section (MXW) is the
-           experimental spectrum averaged cross section (SPA)
-           multiplied by the MXW/SPA ratio calculated by
-           JENDL-4.0 and ENDF/B-VII.1.
-ERR-ANALYS (ERR-3) Cu-64 1345.8-keV gamma peak statistical error.
-           (ERR-4) Cu-64 1345.8-keV gamma Ge efficiency.
-           (ERR-5) Uncertainty from GEANT4 simulations.
-           (ERR-6) Error on nonpointlike source correction.
-           (ERR-7) Error on Cu-64 1345.8-keV gamma branching.
-STATUS     (TABLE) Text, p.015802-7, of J,PR/C,96,015802,2017.
-           (DEP,31779004) Spectrum averaged cross sections.
-ENDBIB              12
-COMMON               5          3
-ERR-3      ERR-4      ERR-5      ERR-6      ERR-7
-PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
-        3.9        2.7         2.         1.        0.7
-ENDCOMMON            3
-DATA                 3          1
-KT         DATA       ERR-T
-KEV        MB         MB
-        30.       69.7        3.4
-ENDDATA              3
-ENDSUBENT           24
-ENDENTRY             5
+           +---------------------------------------------------+
+STATUS     (TABLE) Data received from Leo Weissman (2017-12-24)
+HISTORY    (20260611T) VT. INC-SPECT data from 001 moved to
+            to 006 under SUPPL-INF.
+ENDBIB             110
+NOCOMMON             0          0
+NODATA               0          0
+ENDSUBENT          114
+ENDENTRY             6

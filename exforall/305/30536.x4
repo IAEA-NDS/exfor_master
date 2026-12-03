@@ -1,6 +1,6 @@
-ENTRY            30536   20240216   20240331   20240331       3211
-SUBENT        30536001   20240216   20240331   20240331       3211
-BIB                  9         21
+ENTRY            30536   20260928   20261202   20261202       3225
+SUBENT        30536001   20260928   20261202   20261202       3225
+BIB                  9         22
 TITLE      The measurement of the average number of prompt
             neutrons and the distribution of prompt neutron
             numbers for 2552Cf spontaneous fission
@@ -22,16 +22,16 @@ HISTORY    (19800328C) KO.
            (20090312U) SD: formal corrections.
            (20120504U) VS. INC-SOURCE deleted.
            (20240216U) On. REFERENCE(CNP): Issue number deleted.
-ENDBIB              21
+           (20260928A) VT. Revision in 002 and Subent 003 created.
+ENDBIB              22
 NOCOMMON             0          0
-ENDSUBENT           24
-SUBENT        30536002   20090321   20090724   20090724       3137
-BIB                  3         24
+ENDSUBENT           25
+SUBENT        30536002   20260928   20261202   20261202       3225
+BIB                  4         21
 REACTION   (98-CF-252(0,F),PR,NU)
 COMMENT    The final detection efficiency for the neutrons from
            spontaneous fission of Cf-252 is 0.5818 +- 0.0022.
-ERR-ANALYS (DATA-ERR) Corrections and errors in efficiency
-           and Nu(pr) are following.
+           The corrections in efficiency and Nu(pr) are following.
             ** Efficiency **
                                 Correction(%)  Relative error(%)
             Counting statistics                    +- 0.10
@@ -42,21 +42,49 @@ ERR-ANALYS (DATA-ERR) Corrections and errors in efficiency
             Fission n-spectrum                     +- 0.23
             Anisotroric effect        -1.75        +- 0.26
                == Sum ==              -2.39        +- 0.388
-            ** Spontaneous fission **
-                                Correction(%)  Relative error(%)
-            Counting statistics                    +- 0.15
-            Pulse pile-up              1.02        +- 0.10
-            False gate                 0.             0.
-            Efficiency                +2.39        +- 0.388
-            Delay gamma-rays          -0.3         +- 0.07
-            French effect             -0.39        +- 0.2
-               == Sum ==              +2.7         +- 0.48
-ENDBIB              24
-NOCOMMON             0          0
+ERR-ANALYS (ERR-T) Total uncertainty of 0.48% due to:
+           (ERR-S) Counting statistics (0.15%)
+           (ERR-1) Pulse pile-up (0.10%)
+           (ERR-2) Efficiency  (0.388%)
+           (ERR-3) Delay gamma-rays  (0.07%)
+           (ERR-4)  French effect (0.2%)
+HISTORY    (20260928S) VT. Restored data to original fixed values.
+ENDBIB              21
+COMMON               5          3
+ERR-S      ERR-1      ERR-2      ERR-3      ERR-4
+PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
+       0.15       0.10      0.388       0.07        0.2
+ENDCOMMON            3
 DATA                 2          1
-DATA       DATA-ERR
+DATA       ERR-T
 PRT/FIS    PRT/FIS
- 3.7430E+00 1.8000E-02
+     3.743       0.018
 ENDDATA              3
-ENDSUBENT           32
-ENDENTRY             2
+ENDSUBENT           33
+SUBENT        30536003   20260928   20261202   20261202       3225
+BIB                  4          4
+REACTION   (98-CF-252(N,F),NUM,NU)
+ADD-RES    var(nu)=1.593+/-0.096
+ERR-ANALYS (DATA-ERR) No information on sources of uncertainty
+HISTORY    (20260928C) VT
+ENDBIB               4
+COMMON               1          3
+EN-DUMMY
+EV
+     0.0253
+ENDCOMMON            3
+DATA                 3          9
+PART-OUT   DATA       DATA-ERR
+NO-DIM     NO-DIM     NO-DIM
+         0.    0.00025    0.00026
+         1.     0.0277     0.0014
+         2.     0.1315     0.0033
+         3.     0.2713     0.0039
+         4.     0.3113     0.0037
+         5.     0.1714     0.0036
+         6.     0.0738     0.0031
+         7.     0.0091     0.0013
+         8.     0.0038     0.0004
+ENDDATA             11
+ENDSUBENT           24
+ENDENTRY             3
