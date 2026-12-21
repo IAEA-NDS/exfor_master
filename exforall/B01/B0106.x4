@@ -1,50 +1,53 @@
-ENTRY            B0106   20011220   20020122   20050926       0000
-SUBENT        B0106001   20011220   20020122   20050926       0000
-BIB                 12         30
-TITLE       (P,N)-Reactions at Medium Energy.
-AUTHOR     (G.ALBOUY, M.GUSAKOW, N.POFFE, H.SERGOLLE, L.VALENTIN)
-INSTITUTE  (2FR PAR) Laboratoire Joliot-Curie De Physique
-           Nucleaire
-REFERENCE  (J,JPR,23,1000,1962)
+ENTRY            B0106   20260611   20261221   20261221       B038
+SUBENT        B0106001   20260611   20261221   20261221       B038
+BIB                 11         29
+TITLE       (P,N)-reactions at medium energy
+AUTHOR     (G.Albouy, M.Gusakow, N.Poffe, H.Sergolle, L.Valentin)
+INSTITUTE  (2FR PAR)
+REFERENCE  (J,JPR,23,1000(2),1962)
 FACILITY   (SYNCY,2FR PAR)
-MONITOR   1(13-AL-27(P,X)11-NA-24-G,CUM,SIG,,,EXP)
-          2(6-C-12(P,X)6-C-11,,SIG,,A,EXP)
-          3(6-C-12(P,X)4-BE-7,,SIG,,,EXP)
-MONIT-REF 1(,H.G.HICKS+,J,PR,102,1390,1956)
-          2(B0101002,W.E.CRANDALL+,J,PR,101,329,1956)
-          3(,M.LEFORT+,J,NP,25,216,1961)
 DETECTOR   (NAICR)
-ERR-ANALYS (DATA-ERR) The Errors Given are Only Relative Errors
-           Including Uncertainties For the Alignment of the Target
-           And the Monitor (+-5%), and Decay Curve Analysis (5%),
-           And Chemical Separation (+-5%).
-           Not Included are the Systematic Errors For the Decay
-           Scheme, and the Efficiency (+-10%), and the Uncertainty
-           Of the Monitor (+-10%).
-           (EN-ERR). Any Information is Absent.
-ADD-RES    (COMP)
-           Comparison with Calculations Using the Metropolis
-           Cascade-Model, Phys.Rev.110,185(1958).
-STATUS     (CURVE)
-HISTORY    (19791116C)Pfkw
-           (19940711A) Some Corrections have Been Included by
-            CAJAD
-           (19980923A) Lower Case. Monitor is Corrected.
-           (20011010U) Last checking has been done.
-ENDBIB              30
-NOCOMMON
-ENDSUBENT           33
-SUBENT        B0106002   20011220   20020122   20050926       0000
-BIB                  5          5
-REACTION   (5-B-11(P,N)6-C-11,,SIG,,,EXP)
-SAMPLE     No Details are Given by the Author.
+MONITOR    (13-AL-27(P,X)11-NA-24,CUM,SIG)
+           (6-C-12(P,X)6-C-11,,SIG,,A)
+           (6-C-12(P,X)4-BE-7,,SIG)
+MONIT-REF  (,H.G.Hicks+,J,PR,102,1390,1956)
+           (B0101002,W.E.Crandall+,J,PR,101,329,1956)
+           (,M.Lefort+,J,NP,25,216,1961)
 METHOD     (INTB,SITA,MOSEP)
-RAD-DET    (6-C-11,AR)
+ERR-ANALYS (ERR-T) Total uncertainty propagated from:
+           (ERR-1) Target and monitor alignment (5%)
+           (ERR-2) Chemical separation (5%) for Cu
+                                 and (10%) for Ce
+           (ERR-3) Decay curve determination (5%)
+           (DATA-ERR1) Efficiency of the crystals and counting
+             geometry (10%)
+           (DATA-ERR2) Monitor measurement (10%).
+HISTORY    (19791116C)Pfkw
+           (19940711A) Some corrections have been included by
+            CAJAD
+           (19980923A) Lower case. Monitor is corrected.
+           (20260611A) VT. Revision in 002-006. REFERENCE:(2)
+            added in the page number. MONITOR: NA-24-G-> NA-24
+            replaced. MONITOR; MONIT-REF: pointer deleted.
+            ERR-ANALYS updated in quoted format.
+ENDBIB              29
+COMMON               5          3
+ERR-1      ERR-2      ERR-3      DATA-ERR1  DATA-ERR2
+PER-CENT   PER-CENT   PER-CENT   PER-CENT   PER-CENT
+         5.         5.         5.        10.        10.
+ENDCOMMON            3
+ENDSUBENT           36
+SUBENT        B0106002   20260611   20261221   20261221       B038
+BIB                  4          5
+REACTION   (5-B-11(P,N)6-C-11,,SIG)
 DECAY-DATA (6-C-11,20.5MIN,B+)
+STATUS     (CURVE,,G.Albouy+,J,JPR,23,1000(2),1962) Fig.1
+HISTORY    (20260611A) VT. REACTION: SF9: EXP deleted. RAD-DET
+            deleted and STATUS added
 ENDBIB               5
-NOCOMMON
+NOCOMMON             0          0
 DATA                 4         13
-EN         EN-ERR     DATA       DATA-ERR
+EN         EN-ERR     DATA       ERR-T
 MEV        MEV        MB         MB
        36.5        5.2       22.9         3.
        44.4        4.9       36.9         3.
@@ -61,17 +64,19 @@ MEV        MEV        MB         MB
        152.        2.5       4.47        1.2
 ENDDATA             15
 ENDSUBENT           25
-SUBENT        B0106003   20011220   20020122   20050926       0000
-BIB                  5          5
-REACTION   (23-V-51(P,N)24-CR-51,,SIG,,,EXP)
-SAMPLE     Natural Vanadiumpentoxyde
-METHOD     (INTB,SITA,CHSEP,MOSEP)
-RAD-DET    (24-CR-51,DG)
+SUBENT        B0106003   20260611   20261221   20261221       B038
+BIB                  6          7
+REACTION   (23-V-51(P,N)24-CR-51,,SIG)
 DECAY-DATA (24-CR-51,27.8D,DG,320.)
-ENDBIB               5
-NOCOMMON
+SAMPLE     Natural vanadium pentoxide
+METHOD     (CHSEP)
+STATUS     (CURVE,,G.Albouy+,J,JPR,23,1000(2),1962) Fig.2
+HISTORY    (20260611A) VT. REACTION: SF9: EXP deleted. RAD-DET
+            deleted and STATUS added
+ENDBIB               7
+NOCOMMON             0          0
 DATA                 4          9
-EN         EN-ERR     DATA       DATA-ERR
+EN         EN-ERR     DATA       ERR-T
 MEV        MEV        MB         MB
        31.8        5.2       77.8        12.
        43.2         5.       39.5        7.1
@@ -83,21 +88,23 @@ MEV        MEV        MB         MB
        130.        3.2       14.9        2.9
        150.         3.       14.2        2.6
 ENDDATA             11
-ENDSUBENT           21
-SUBENT        B0106004   20011220   20020122   20050926       0000
-BIB                  6          8
-REACTION   (29-CU-65(P,N)30-ZN-65,,SIG,,,EXP)
-SAMPLE     Natural Cu-Foil
-METHOD     (INTB,SITA,CHSEP,MOSEP)
-RAD-DET    (30-ZN-65,DG)
+ENDSUBENT           23
+SUBENT        B0106004   20260611   20261221   20261221       B038
+BIB                  7         10
+REACTION   (29-CU-65(P,N)30-ZN-65,,SIG)
 DECAY-DATA (30-ZN-65,245.D,DG,1100.)
-CORRECTION The Intensity of the 1100 KeV Gamma-Ray of Zn-65 was
-           Corrected For a Contribution from Fe-59, Also Contained
-           In the Zn-Fraction.
-ENDBIB               8
-NOCOMMON
+SAMPLE     Natural Cu-foil
+METHOD     (CHSEP)
+CORRECTION The intensity of the 1100 keV gamma-ray of Zn-65 was
+            corrected for a contribution from 59Fe, also contained
+            in the Zn-fraction.
+STATUS     (CURVE,,G.Albouy+,J,JPR,23,1000(2),1962) Fig.3
+HISTORY    (20260611A) VT. REACTION: SF9: EXP deleted. RAD-DET
+            deleted and STATUS added
+ENDBIB              10
+NOCOMMON             0          0
 DATA                 4          9
-EN         EN-ERR     DATA       DATA-ERR
+EN         EN-ERR     DATA       ERR-T
 MEV        MEV        MB         MB
        45.5        5.7        41.        6.4
        55.4         4.       27.9        4.5
@@ -109,18 +116,18 @@ MEV        MEV        MB         MB
        132.        2.5       15.5        2.3
        142.        2.5       13.6        2.2
 ENDDATA             11
-ENDSUBENT           24
-SUBENT        B0106005   20011220   20020122   20050926       0000
-BIB                  5          5
-REACTION   (38-SR-88(P,N)39-Y-88,,SIG,,,EXP)
-SAMPLE     No Details are Given by the Author.
-METHOD     (INTB,SITA,MOSEP)
-RAD-DET    (39-Y-88,DG)
+ENDSUBENT           26
+SUBENT        B0106005   20260611   20261221   20261221       B038
+BIB                  4          5
+REACTION   (38-SR-88(P,N)39-Y-88,,SIG)
 DECAY-DATA (39-Y-88,105.D,DG,1850.)
+STATUS     (CURVE,,G.Albouy+,J,JPR,23,1000(2),1962) Fig.4
+HISTORY    (20260611A) VT. REACTION: SF9: EXP deleted. RAD-DET
+            deleted and STATUS added
 ENDBIB               5
-NOCOMMON
+NOCOMMON             0          0
 DATA                 4          6
-EN         EN-ERR     DATA       DATA-ERR
+EN         EN-ERR     DATA       ERR-T
 MEV        MEV        MB         MB
        69.2        3.7       35.8        3.4
        78.2        3.5       25.9        2.5
@@ -130,19 +137,18 @@ MEV        MEV        MB         MB
        144.        2.7       16.8         2.
 ENDDATA              8
 ENDSUBENT           18
-SUBENT        B0106006   20011220   20020122   20050926       0000
-BIB                  5          7
-REACTION   (57-LA-139(P,N)58-CE-139-G,M+,SIG,,,EXP)
-SAMPLE     No Details are Given by the Author.
-METHOD     (INTB,SITA,MOSEP)
-RAD-DET    (58-CE-139-G,DG)
+SUBENT        B0106006   20260611   20261221   20261221       B038
+BIB                  5          6
+REACTION   (57-LA-139(P,N)58-CE-139,,SIG)
 DECAY-DATA (58-CE-139-G,140.D,DG,165.)
-           (58-CE-139-M,56.SEC) 100% Isomeric Transition;  Comment
-           By the Compiler of Kachapag.
-ENDBIB               7
-NOCOMMON
+COMMENT    By Compiler: 100% isomeric transition
+STATUS     (CURVE,,G.Albouy+,J,JPR,23,1000(2),1962) Fig.5
+HISTORY    (20260611A) VT. REACTION: SF4-SF5: -G,M+; SF9: EXP
+            deleted. RAD-DET deleted and STATUS added
+ENDBIB               6
+NOCOMMON             0          0
 DATA                 4          8
-EN         EN-ERR     DATA       DATA-ERR
+EN         EN-ERR     DATA       ERR-T
 MEV        MEV        MB         MB
        34.7         5.       42.1        4.3
        37.7        4.7       54.7        5.2
@@ -153,5 +159,5 @@ MEV        MEV        MB         MB
        112.        3.2       15.2        1.8
        128.         3.       14.2         2.
 ENDDATA             10
-ENDSUBENT           22
+ENDSUBENT           21
 ENDENTRY             6
